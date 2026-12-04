@@ -31,13 +31,15 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "1.27.1"
-          
+
       - name: Install staticcheck
         run: go install honnef.co/go/tools/cmd/staticcheck@latest
+        run: staticcheck ./...
 
       - name: Check formatting
         run: test -z $(go fmt ./...)
                 
       - name: Install gosec
         run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+        run: gosec ./...
 
